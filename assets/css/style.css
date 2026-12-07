@@ -867,3 +867,195 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
   .work__btn { width: 48px; height: 48px; font-size: 18px; }
   .work .work__head { flex-direction: column; align-items: flex-start; }
 }
+
+/* =========================================================
+   LOGO: original two-tone logo on a white badge so the
+   dark-blue "EVENTS" + tagline stay readable on dark backgrounds
+   ========================================================= */
+.nav__logo { display: inline-flex; align-items: center; background: #fff; padding: 7px 13px; border-radius: 10px; box-shadow: 0 6px 20px -8px rgba(0, 0, 0, .45); transition: transform .5s var(--ease); }
+.nav__logo:hover { transform: translateY(-2px); }
+.nav__logo img { height: 32px; }
+.footer__logo { box-sizing: content-box; background: #fff; padding: 10px 14px; border-radius: 12px; }
+@media (max-width: 640px) {
+  .nav__logo { padding: 6px 10px; }
+  .nav__logo img { height: 24px; }
+}
+
+/* =========================================================
+   THEME: DARK (Social & private page)
+   ========================================================= */
+.theme-dark .light { background: var(--ink); color: var(--text); }
+.theme-dark .intro.light { background: radial-gradient(ellipse at 85% 15%, rgba(139, 92, 246, .16), transparent 55%), var(--ink); }
+.theme-dark .offers.light, .theme-dark .incl.light { background: radial-gradient(ellipse at 10% 90%, rgba(53, 173, 198, .1), transparent 55%), var(--ink-2); }
+.theme-dark .gallery.light { background: radial-gradient(ellipse at 90% 10%, rgba(219, 39, 119, .1), transparent 50%), var(--ink); }
+.theme-dark .tag { border-color: var(--line); color: var(--text); }
+.theme-dark .section-head__side p, .theme-dark .intro__side p { color: var(--muted); }
+.theme-dark .btn--dark { background: rgba(255, 255, 255, .08); border: 1px solid var(--line); }
+.theme-dark .offer { background: var(--ink-3); color: var(--text); border: 1px solid var(--line); }
+.theme-dark .offer p { color: var(--muted); }
+.theme-dark .offer__arrow { border-color: var(--line); }
+.theme-dark .offer:hover { box-shadow: 0 30px 60px -20px rgba(139, 92, 246, .35); }
+.theme-dark .incl__list li { border-color: var(--line); }
+.theme-dark .incl__list a { color: var(--cyan); }
+.theme-dark .m-item { background: var(--ink-3); }
+.theme-dark .intro__img, .theme-dark .incl__img { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
+
+/* =========================================================
+   THEME: WEDDING (gold + ivory, royal)
+   ========================================================= */
+.theme-wedding {
+  --gold: #c39a3e; --gold-deep: #8f6a1f; --gold-soft: #efe1b8;
+  --ivory: #fbf7ef; --ivory-2: #f4ecdb; --cocoa: #2b2116;
+  --grad: linear-gradient(120deg, #f3dfa2 0%, #d1ab55 40%, #a57d2c 100%);
+  --cyan: #c39a3e; --blue: #8f6a1f;
+  --paper: #fbf7ef; --paper-2: #f2e8d2;
+  --text: #2b2116; --muted: rgba(43, 33, 22, .66); --muted-dark: rgba(43, 33, 22, .66);
+  --line: rgba(165, 125, 44, .28); --line-dark: rgba(165, 125, 44, .28);
+  --f-display: "Cormorant Garamond", Georgia, serif;
+  --damask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23b8913f' stroke-opacity='.07' stroke-width='1'%3E%3Cpath d='M32 6c6 8 6 18 0 26-6-8-6-18 0-26zM32 58c-6-8-6-18 0-26 6 8 6 18 0 26zM6 32c8-6 18-6 26 0-8 6-18 6-26 0zM58 32c-8 6-18 6-26 0 8-6 18-6 26 0z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background: var(--ivory); color: var(--cocoa);
+}
+.theme-wedding ::selection { background: var(--gold); color: #fff; }
+/* serif, royal typography */
+.theme-wedding .h-xl, .theme-wedding .intro__title, .theme-wedding .offer h3, .theme-wedding .step h3,
+.theme-wedding .other h3, .theme-wedding .incl__list li { font-weight: 600; letter-spacing: -.005em; }
+.theme-wedding .h-xl { font-size: clamp(40px, 5.4vw, 80px); line-height: 1; }
+.theme-wedding .intro__title { font-size: clamp(38px, 5vw, 74px); line-height: 1.02; }
+.theme-wedding .offer h3 { font-size: clamp(26px, 2.3vw, 31px); }
+.theme-wedding .step h3 { font-size: 28px; }
+.theme-wedding em { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; }
+.theme-wedding .h-xl em, .theme-wedding .intro__title em { font-size: 1.02em; }
+
+/* hero: warm shade, gold metallic title, gold rings */
+.theme-wedding .page-hero { color: #fff; }
+.theme-wedding .hero__shade {
+  background:
+    linear-gradient(180deg, rgba(28, 18, 6, .78) 0%, rgba(28, 18, 6, .2) 32%, rgba(28, 18, 6, .3) 60%, rgba(28, 18, 6, .92) 100%),
+    linear-gradient(90deg, rgba(28, 18, 6, .65) 0%, rgba(28, 18, 6, 0) 60%),
+    radial-gradient(ellipse at 75% 40%, rgba(209, 171, 85, .22), transparent 60%);
+}
+.theme-wedding .hero__rings circle { stroke: rgba(225, 190, 110, .4); }
+.theme-wedding .hero__rings circle + circle { stroke: rgba(225, 190, 110, .14); }
+.theme-wedding .hero__eyebrow { letter-spacing: .32em; font-weight: 600; color: #f3dfa2; }
+.theme-wedding .hero__title { font-weight: 700; letter-spacing: .04em; line-height: .95; }
+.theme-wedding .hero__title .ch { background: linear-gradient(180deg, #fff8e2 0%, #f3d98f 38%, #d1a54a 70%, #9a7228 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .45)); }
+.theme-wedding .page-hero .crumbs { color: rgba(255, 255, 255, .78); }
+.theme-wedding .page-hero .btn--glass { border-color: rgba(243, 223, 162, .5); }
+
+/* nav: white over the hero, ivory once scrolled */
+.theme-wedding .nav { color: #fff; }
+.theme-wedding .nav.is-scrolled { background: rgba(251, 247, 239, .9); color: var(--cocoa); border-color: var(--line); box-shadow: 0 10px 30px -20px rgba(110, 80, 20, .4); }
+.theme-wedding .nav__burger span { background: currentColor; }
+.theme-wedding.menu-open .nav { color: var(--cocoa); }
+.theme-wedding .menu { background: var(--ivory); background-image: var(--damask); color: var(--cocoa); }
+.theme-wedding .nav__sub { background: rgba(255, 252, 245, .98); color: var(--cocoa); border-color: var(--line); }
+.theme-wedding .nav__links .nav__sub a:hover, .theme-wedding .nav__links .nav__sub a.is-current { background: var(--gold-soft); color: var(--cocoa); }
+.theme-wedding .nav__logo { box-shadow: 0 0 0 1px rgba(209, 171, 85, .55), 0 6px 20px -8px rgba(0, 0, 0, .4); }
+
+/* buttons */
+.theme-wedding .btn--accent { color: var(--cocoa); box-shadow: 0 12px 30px -12px rgba(165, 125, 44, .8); }
+.theme-wedding .btn--accent .btn__icon { border-color: rgba(43, 33, 22, .3); }
+.theme-wedding .btn--dark { background: var(--cocoa); }
+.theme-wedding .btn--dark:hover { color: var(--cocoa); }
+.theme-wedding .others .btn--glass { background: #fff; color: var(--cocoa); border-color: var(--line); }
+.theme-wedding .others .btn--glass .btn__icon { border-color: var(--line); }
+.theme-wedding .others .btn--glass::before { background: var(--grad); }
+
+/* marquee: gold band, deep text */
+.theme-wedding .marquee { color: var(--cocoa); border-top: 1px solid rgba(255, 255, 255, .4); border-bottom: 1px solid rgba(120, 90, 30, .3); }
+.theme-wedding .marquee span { font-weight: 700; letter-spacing: .08em; }
+
+/* tags: gold diamond instead of a dot */
+.theme-wedding .tag, .theme-wedding .tag--dark { border-color: var(--line); color: var(--cocoa); background: rgba(255, 255, 255, .55); letter-spacing: .08em; text-transform: uppercase; font-size: 11.5px; }
+.theme-wedding .tag i { border-radius: 1px; transform: rotate(45deg); background: var(--gold); box-shadow: none; animation: none; }
+
+/* sections: ivory and white with a faint damask pattern */
+.theme-wedding .light { background-color: var(--ivory); background-image: var(--damask); color: var(--cocoa); }
+.theme-wedding .offers.light, .theme-wedding .gallery.light { background-color: #fff; }
+.theme-wedding .process { background: var(--ivory-2); background-image: var(--damask); color: var(--cocoa); }
+.theme-wedding .others { background: #fff; color: var(--cocoa); }
+.theme-wedding .contact { background: var(--ivory); background-image: var(--damask); color: var(--cocoa); }
+
+/* royal double frames on photos */
+.theme-wedding .intro__img, .theme-wedding .incl__img { outline: 1px solid rgba(195, 154, 62, .6); outline-offset: 10px; }
+.theme-wedding .intro__img--a { margin: 10px; }
+
+/* offering cards */
+.theme-wedding .offer { background: var(--ivory); border: 1px solid var(--line); }
+.theme-wedding .offer::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(195, 154, 62, .25); border-radius: calc(var(--radius) - 6px); pointer-events: none; z-index: 1; transition: border-color .5s; }
+.theme-wedding .offer:hover::before { border-color: rgba(243, 223, 162, .55); }
+.theme-wedding .offer:hover { box-shadow: 0 30px 60px -30px rgba(120, 85, 20, .55); }
+.theme-wedding .offer__arrow { border-color: var(--line); }
+
+/* process */
+.theme-wedding .step__dot { background: #fff; color: var(--cocoa); border-color: var(--line); }
+.theme-wedding .steps.is-in .step__dot { box-shadow: 0 0 0 8px rgba(195, 154, 62, .14); }
+.theme-wedding .step p, .theme-wedding .process .section-head__side p, .theme-wedding .others .section-head__side p { color: var(--muted-dark); }
+
+/* other services: photo cards keep white text */
+.theme-wedding .other { color: #fff; }
+.theme-wedding .other small { color: #f3dfa2; }
+
+/* contact + form on ivory */
+.theme-wedding .contact p { color: var(--muted-dark); }
+.theme-wedding .contact__list li { border-color: var(--line); }
+.theme-wedding .contact__list a, .theme-wedding .contact__list p { color: var(--cocoa); }
+.theme-wedding .contact__list a:hover { color: var(--gold-deep); }
+.theme-wedding .form { background: #fff; border-color: var(--line); box-shadow: 0 40px 80px -40px rgba(120, 85, 20, .35); }
+.theme-wedding .form::before { background: radial-gradient(circle, rgba(209, 171, 85, .25), transparent 65%); }
+.theme-wedding .field input, .theme-wedding .field select, .theme-wedding .field textarea { background: var(--ivory); border-color: var(--line); color: var(--cocoa); }
+.theme-wedding .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238f6a1f' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); }
+.theme-wedding .field select option { color: var(--cocoa); }
+.theme-wedding .field input[type="date"] { color-scheme: light; }
+.theme-wedding .field input:focus, .theme-wedding .field select:focus, .theme-wedding .field textarea:focus { background: #fff; box-shadow: 0 0 0 4px rgba(195, 154, 62, .15); }
+.theme-wedding .field input:focus ~ span, .theme-wedding .field input:not(:placeholder-shown) ~ span,
+.theme-wedding .field textarea:focus ~ span, .theme-wedding .field textarea:not(:placeholder-shown) ~ span,
+.theme-wedding .field span.is-up, .theme-wedding .field input[type="date"] ~ span { color: var(--gold-deep); }
+.theme-wedding .chips label:hover span { border-color: var(--gold); }
+.theme-wedding .chips input:checked + span { color: var(--cocoa); }
+.theme-wedding .btn--wa { color: var(--cocoa); background: rgba(37, 211, 102, .1); }
+.theme-wedding .form__success { background: #fff; }
+
+/* footer */
+.theme-wedding .footer { background: var(--ivory-2); color: var(--cocoa); border-color: var(--line); }
+.theme-wedding .footer__bottom { border-color: var(--line); }
+.theme-wedding .footer__cols a:hover { color: var(--gold-deep); }
+.theme-wedding .footer__big { background: linear-gradient(180deg, rgba(195, 154, 62, .45), rgba(195, 154, 62, 0) 85%); -webkit-background-clip: text; background-clip: text; }
+.theme-wedding .footer__logo { box-shadow: 0 0 0 1px var(--line); }
+
+/* lightbox stays dark */
+.theme-wedding .lightbox { color: #fff; --line: rgba(255, 255, 255, .2); }
+.theme-wedding .lightbox figcaption { color: rgba(255, 255, 255, .7); }
+@media (hover: none) {
+  .theme-wedding .offer { color: #fff; }
+}
+.theme-wedding .field select { background-repeat: no-repeat; background-position: right 16px center; }
+.theme-wedding .offer__num { font-size: 22px; font-style: italic; }
+.theme-wedding .footer__big { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; }
+
+/* =========================================================
+   OFFER CARDS: photo always visible (no hover needed)
+   ========================================================= */
+.offer, .theme-dark .offer, .theme-wedding .offer { min-height: 340px; color: #fff; background: var(--ink-3); border: 0; }
+.offer .offer__img { opacity: 1; transform: scale(1.02); }
+.offer::after, .theme-dark .offer::after {
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(7, 9, 13, .35) 0%, rgba(7, 9, 13, .15) 35%, rgba(7, 9, 13, .6) 62%, rgba(7, 9, 13, .94) 100%);
+  transition: background .6s;
+}
+.offer:hover .offer__img { transform: scale(1.09); }
+.offer:hover::after { background: linear-gradient(180deg, rgba(7, 9, 13, .45) 0%, rgba(7, 9, 13, .25) 35%, rgba(7, 9, 13, .7) 62%, rgba(7, 9, 13, .96) 100%); }
+.offer p, .theme-dark .offer p, .theme-wedding .offer p { color: rgba(255, 255, 255, .84); }
+.offer h3 { text-shadow: 0 2px 16px rgba(0, 0, 0, .4); }
+.offer__num, .theme-wedding .offer__num {
+  background: rgba(7, 9, 13, .5); -webkit-background-clip: border-box; background-clip: border-box; color: #fff;
+  padding: 5px 12px; border-radius: 100px; border: 1px solid rgba(255, 255, 255, .25); backdrop-filter: blur(8px);
+  font-size: 13px; font-style: normal;
+}
+.offer__arrow, .theme-dark .offer__arrow, .theme-wedding .offer__arrow { border-color: rgba(255, 255, 255, .4); background: rgba(7, 9, 13, .35); backdrop-filter: blur(8px); color: #fff; }
+/* wedding: warm overlay, gold frame stays */
+.theme-wedding .offer::after { background: linear-gradient(180deg, rgba(30, 20, 6, .3) 0%, rgba(30, 20, 6, .1) 35%, rgba(30, 20, 6, .6) 62%, rgba(30, 20, 6, .94) 100%); }
+.theme-wedding .offer:hover::after { background: linear-gradient(180deg, rgba(30, 20, 6, .4) 0%, rgba(30, 20, 6, .2) 35%, rgba(30, 20, 6, .7) 62%, rgba(30, 20, 6, .96) 100%); }
+.theme-wedding .offer::before { border-color: rgba(243, 223, 162, .45); }
+.theme-wedding .offer__num { border-color: rgba(243, 223, 162, .5); color: #f3dfa2; }
+.theme-wedding .offer__num { font-family: var(--f-body); font-weight: 600; }
