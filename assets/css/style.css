@@ -1059,3 +1059,8 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
 .theme-wedding .offer::before { border-color: rgba(243, 223, 162, .45); }
 .theme-wedding .offer__num { border-color: rgba(243, 223, 162, .5); color: #f3dfa2; }
 .theme-wedding .offer__num { font-family: var(--f-body); font-weight: 600; }
+
+/* Logo: no badge/background — client request */
+.nav__logo, .theme-wedding .nav__logo { background: none; padding: 0; border-radius: 0; box-shadow: none; }
+.footer__logo, .theme-wedding .footer__logo { background: none; padding: 0; border-radius: 0; box-shadow: none; }
+@media (max-width: 640px) { .nav__logo { padding: 0; } }
