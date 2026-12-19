@@ -43,11 +43,16 @@
     requestAnimationFrame(tick);
   })(start);
 
+  // Failsafe: some mobile / in-app browsers throttle requestAnimationFrame, so never rely on it alone
+  setTimeout(finishLoading, 4500);
+  let finished = false;
   function finishLoading() {
+    if (finished) return;
+    finished = true;
     body.classList.remove('is-loading');
     body.classList.add('is-ready');
     if (preloader) { preloader.classList.add('is-done'); setTimeout(() => preloader.remove(), 1300); }
-    if (titleEl) setTimeout(() => setTitle(slides[0].word, true), STATIC ? 0 : 250);
+    setTimeout(() => { try { if (titleEl) setTitle(slides[0].word, true); } catch (e) {} }, STATIC ? 0 : 250);
     if (STATIC) setTimeout(() => {
       $$('.reveal, .words-reveal, .reveal-img, .m-item').forEach(el => el.classList.add('is-in'));
       const at = new URLSearchParams(location.search).get('at');
